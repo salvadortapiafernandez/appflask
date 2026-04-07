@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Fotos de Unsplash{% endblock %}
+{% block content %}
+    <h1 class="text-center mb-4">Buscar fotos externas</h1>
+
+    <!-- Formulario de búsqueda -->
+    <form method="POST" class="text-center mb-4">
+        <div class="input-group w-50 mx-auto">
+            <input type="text" name="query" class="form-control" placeholder="Ej: gatos, playa, Valparaíso">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </form>
+
+    <!-- Resultados -->
+    <h2 class="text-center mb-4">Resultados para "{{ query }}"</h2>
+    <div class="row">
+        {% for photo in photos %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <img src="{{ photo.url }}" class="card-img-top" alt="Foto Unsplash">
+                    <div class="card-body text-center">
+                        <p class="card-text">
+                            Foto por <a href="{{ photo.link }}" target="_blank">{{ photo.author }}</a> en Unsplash
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

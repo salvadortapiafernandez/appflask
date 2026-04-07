@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Subir foto</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="file" class="form-label">Selecciona una foto</label>
+            <input type="file" name="file" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="tags" class="form-label">Personas en la foto</label>
+            <input type="text" name="tags" class="form-control" placeholder="Ej: mamá, papá, salvador">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Subir</button>
+    </form>
+</div>
+{% endblock %}
+

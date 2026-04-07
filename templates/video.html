@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Video generado para {{ tag }}</h2>
+    <video controls width="600">
+        <source src="{{ video_url }}" type="video/mp4">
+        Tu navegador no soporta video.
+    </video>
+</div>
+{% endblock %}

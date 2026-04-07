@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Mis Fotos{% endblock %}
+
+{% block content %}
+    <h1 class="text-center mb-4">Mis Fotos</h1>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert alert-info">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Formulario de búsqueda -->
+    <form method="POST" class="text-center mb-4">
+        <div class="input-group w-50 mx-auto">
+            <input type="text" name="query" class="form-control" placeholder="Buscar por nombre de archivo">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </form>
+
+    {% if query %}
+        <h5 class="text-center">Resultados para "{{ query }}"</h5>
+    {% endif %}
+
+    <div class="row">
+        {% for photo in photos %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <img src="{{ url_for('static', filename='uploads/' ~ photo.filename) }}" class="card-img-top" alt="Foto">
+                    <div class="card-body text-center">
+                        <p class="card-text">
+                            Subida por: <strong>{{ photo.owner.username }}</strong>
+                        </p>
+                        <a href="{{ url_for('delete_photo', photo_id=photo.id) }}" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Seguro que quieres eliminar esta foto?')">
+                           Eliminar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center">Todavía no has subido fotos.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+

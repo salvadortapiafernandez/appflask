@@ -1,0 +1,20 @@
+# --- Python / Flask ---
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+
+# --- Base de Datos (Carpeta instance) ---
+# Esto evita subir tus DBs locales para que no pesen en GitHub
+instance/
+
+# --- Archivos del Sistema / IDE ---
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Imágenes subidas por usuarios ---
+# Esto sube la carpeta static/uploads pero la mantiene vacía en GitHub
+static/uploads/*
+!static/uploads/.gitkeep

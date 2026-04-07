@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Galería Familiar</title>
+    <!-- Bootstrap CSS desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Fotografías</h1>
+
+        <!-- Navegación según login -->
+        <div class="text-center mb-4">
+            {% if current_user.is_authenticated %}
+                <p>Bienvenido, <strong>{{ current_user.username }}</strong></p>
+                <a class="btn btn-primary" href="{{ url_for('upload') }}">Subir foto</a>
+                <a class="btn btn-secondary" href="{{ url_for('mis_fotos') }}">Mis fotos</a>
+                <a class="btn btn-danger" href="{{ url_for('logout') }}">Cerrar sesión</a>
+            {% else %}
+                <a class="btn btn-success" href="{{ url_for('login') }}">Iniciar sesión</a>
+                <a class="btn btn-info" href="{{ url_for('register') }}">Registrarse</a>
+            {% endif %}
+        </div>
+
+        <!-- Mensajes flash -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Galería -->
+        <h2 class="text-center mb-4">Galería Familiar</h2>
+
+        <!-- Buscador por etiquetas -->
+        <form method="POST" class="mb-4 text-center">
+            <div class="input-group w-50 mx-auto">
+                <input type="text" name="query" class="form-control" placeholder="Buscar por persona (ej: mamá)">
+                <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+            </div>
+        </form>
+
+        <div class="row">
+            {% for photo in photos %}
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm">
+                        <img src="{{ url_for('static', filename='uploads/' ~ photo.filename) }}" class="card-img-top" alt="Foto">
+                        <div class="card-body text-center">
+                            <p class="card-text">
+                                Subida por: <strong>{{ photo.owner.username }}</strong><br>
+                                Personas: {{ photo.tags or "Sin etiquetas" }}
+                            </p>
+                            {% if photo.tags %}
+                                <!-- Botón para generar video con la primera etiqueta -->
+                                <a href="{{ url_for('video_from_tag', tag=photo.tags.split(',')[0].strip()) }}" 
+                                   class="btn btn-sm btn-primary">
+                                   Generar video de {{ photo.tags.split(',')[0].strip() }}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-center">Todavía no hay fotos en la galería.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    setTimeout(() => {
+        const alert = document.querySelector('.alert');
+        if (alert) {
+            alert.classList.remove('show');
+        }
+    }, 3000); // desaparece en 3 segundos
+    </script>
+
+</body>
+</html>
+
